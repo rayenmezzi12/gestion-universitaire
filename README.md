@@ -6,3 +6,5 @@ Mini-application utilisée pour pratiquer Git et les stratégies de branchement.
 - Tests unitaires
 ## Exécution des tests
 python -m unittest discover -s tests -v
+Statut du projet : documentation mise à jour par la branche docs.
+
