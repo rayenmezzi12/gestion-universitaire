@@ -25,6 +25,16 @@ class TestCreateStudent(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_student("Ali Ben Salah", "invalid-email")
 
+    def test_phone_is_optional_and_defaults_to_none(self):
+        student = create_student("Ali Ben Salah", "ali@example.com")
+        self.assertIsNone(student["phone"])
+
+    def test_phone_is_trimmed_when_provided(self):
+        student = create_student(
+            "Ali Ben Salah", "ali@example.com", "  555-0100  "
+        )
+        self.assertEqual(student["phone"], "555-0100")
+
 
 if __name__ == "__main__":
     unittest.main()
