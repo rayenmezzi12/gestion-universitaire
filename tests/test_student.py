@@ -1,6 +1,6 @@
 import unittest
 
-from src.student import create_student
+from src.student import create_student, search_student
 
 
 class TestCreateStudent(unittest.TestCase):
@@ -34,6 +34,27 @@ class TestCreateStudent(unittest.TestCase):
             "Ali Ben Salah", "ali@example.com", "  555-0100  "
         )
         self.assertEqual(student["phone"], "555-0100")
+
+    def test_search_student_returns_matching_students(self):
+        students = [
+            {"name": "Ali Ben Salah"},
+            {"name": "Sara Mansour"},
+        ]
+        self.assertEqual(
+            search_student(students, "Ali"),
+            [{"name": "Ali Ben Salah"}],
+        )
+
+    def test_search_student_returns_empty_list_when_no_match(self):
+        students = [{"name": "Ali Ben Salah"}]
+        self.assertEqual(search_student(students, "Sara"), [])
+
+    def test_search_student_ignores_letter_case(self):
+        students = [{"name": "Ali Ben Salah"}]
+        self.assertEqual(
+            search_student(students, "ali"),
+            [{"name": "Ali Ben Salah"}],
+        )
 
 
 if __name__ == "__main__":
